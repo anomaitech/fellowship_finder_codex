@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fellowship Finder Codex | USA Plastic Surgery Opportunities</title>
+    <style>
+        :root {
+            --ink: #102033;
+            --ink-soft: #4b6076;
+            --paper: #f4f1ea;
+            --card: rgba(255, 255, 255, 0.9);
+            --line: rgba(16, 32, 51, 0.12);
+            --navy: #12314b;
+            --teal: #157a7f;
+            --gold: #d39a2f;
+            --rose: #b74d4d;
+            --success: #22735d;
+            --warning: #9d5d12;
+            --shadow: 0 20px 50px rgba(16, 32, 51, 0.12);
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(211, 154, 47, 0.16), transparent 28%),
+                radial-gradient(circle at top right, rgba(21, 122, 127, 0.14), transparent 24%),
+                linear-gradient(180deg, #f8f6f2 0%, #efe8dd 100%);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page {
+            width: min(1180px, calc(100vw - 32px));
+            margin: 0 auto;
+            padding-bottom: 48px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 32px 32px;
+            min-height: 520px;
+            margin-bottom: 28px;
+            background:
+                linear-gradient(120deg, rgba(8, 22, 37, 0.88), rgba(18, 49, 75, 0.65)),
+                url("https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=1600&q=80") center/cover;
+            box-shadow: var(--shadow);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(0deg, rgba(16, 32, 51, 0.24), transparent 45%),
+                radial-gradient(circle at 78% 25%, rgba(211, 154, 47, 0.22), transparent 18%);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 24px;
+            padding: 48px;
+            min-height: 520px;
+            align-items: end;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #f7efe4;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+        }
+
+        .hero h1 {
+            max-width: 720px;
+            margin: 18px 0 12px;
+            color: #fffdf9;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+        }
+
+        .hero p {
+            max-width: 620px;
+            margin: 0 0 24px;
+            color: rgba(255, 249, 240, 0.88);
+            font-size: 1.02rem;
+            line-height: 1.65;
+        }
+
+        .hero-meta,
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .chip,
+        .action {
+            border-radius: 999px;
+            padding: 11px 16px;
+            font-size: 0.88rem;
+            text-decoration: none;
+        }
+
+        .chip {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff8ef;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .action {
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+        }
+
+        .action.primary {
+            background: var(--gold);
+            color: #221708;
+            border-color: transparent;
+            font-weight: 700;
+        }
+
+        .hero-panel {
+            align-self: stretch;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            gap: 14px;
+        }
+
+        .glass {
+            background: rgba(251, 246, 238, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 18px;
+            color: #fff9f0;
+        }
+
+        .glass h2,
+        .glass h3 {
+            margin: 0 0 10px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .glass p,
+        .glass li {
+            margin: 0;
+            color: rgba(255, 249, 240, 0.86);
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .glass ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .section {
+            margin: 28px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: end;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            letter-spacing: -0.04em;
+        }
+
+        .section-header p {
+            margin: 0;
+            max-width: 740px;
+            color: var(--ink-soft);
+            line-height: 1.65;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .stat {
+            padding: 18px 20px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 2rem;
+            letter-spacing: -0.05em;
+            margin-bottom: 4px;
+        }
+
+        .stat span {
+            color: var(--ink-soft);
+            font-size: 0.9rem;
+        }
+
+        .directory-grid,
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 22px;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: start;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 1.18rem;
+            letter-spacing: -0.03em;
+        }
+
+        .muted {
+            color: var(--ink-soft);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pill.teal { background: rgba(21, 122, 127, 0.12); color: var(--teal); }
+        .pill.gold { background: rgba(211, 154, 47, 0.14); color: #8a5d10; }
+        .pill.rose { background: rgba(183, 77, 77, 0.12); color: var(--rose); }
+        .pill.navy { background: rgba(18, 49, 75, 0.1); color: var(--navy); }
+        .pill.green { background: rgba(34, 115, 93, 0.12); color: var(--success); }
+        .pill.warn { background: rgba(157, 93, 18, 0.12); color: var(--warning); }
+
+        .card p {
+            margin: 0 0 12px;
+            line-height: 1.62;
+        }
+
+        .mini-list {
+            display: grid;
+            gap: 10px;
+            margin: 14px 0 0;
+        }
+
+        .mini-item {
+            padding-top: 10px;
+            border-top: 1px solid var(--line);
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        .mini-item strong {
+            display: inline-block;
+            min-width: 82px;
+        }
+
+        .toolbar {
+            position: sticky;
+            top: 14px;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1.3fr repeat(3, 0.7fr) auto;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 20px;
+            background: rgba(248, 244, 236, 0.88);
+            border: 1px solid rgba(16, 32, 51, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 14px 30px rgba(16, 32, 51, 0.08);
+            margin-bottom: 18px;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            width: 100%;
+            border: 1px solid rgba(16, 32, 51, 0.14);
+            border-radius: 14px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--ink);
+            font: inherit;
+        }
+
+        .toolbar .count {
+            align-self: center;
+            text-align: right;
+            color: var(--ink-soft);
+            font-size: 0.92rem;
+        }
+
+        .program-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .program-card[data-hidden="true"] {
+            display: none;
+        }
+
+        .program-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .program-meta .pill {
+            font-weight: 600;
+        }
+
+        .program-title h3 {
+            margin-bottom: 4px;
+        }
+
+        .program-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .program-links a {
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .note {
+            padding: 20px 22px;
+            border-radius: 20px;
+            background: rgba(18, 49, 75, 0.96);
+            color: #f7f2ea;
+            box-shadow: var(--shadow);
+        }
+
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .specialty-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .coverage-list {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            color: var(--ink-soft);
+            line-height: 1.7;
+        }
+
+        .note h3 {
+            margin: 0 0 10px;
+            font-size: 1.08rem;
+        }
+
+        .note p {
+            margin: 0;
+            line-height: 1.7;
+            color: rgba(247, 242, 234, 0.86);
+        }
+
+        .footer {
+            margin-top: 34px;
+            padding: 24px 0 0;
+            border-top: 1px solid rgba(16, 32, 51, 0.12);
+            color: var(--ink-soft);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 980px) {
+            .hero-inner,
+            .directory-grid,
+            .program-grid,
+            .stats,
+            .coverage-grid,
+            .specialty-matrix,
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-inner {
+                min-height: auto;
+                padding: 28px 22px;
+            }
+
+            .toolbar {
+                position: static;
+            }
+
+            .toolbar .count {
+                text-align: left;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner page">
+            <div>
+                <div class="eyebrow">USA plastic surgery fellowship map</div>
+                <h1>All U.S. hospitals first. Then the biggest names.</h1>
+                <p>
+                    This page uses official specialty directories for nationwide hospital coverage and then highlights
+                    verified opportunities from larger flagship hospitals, major academic systems, cancer centers, and
+                    high-volume referral centers in microsurgery, hand, craniofacial, facial plastic, research and
+                    related reconstructive tracks.
+                </p>
+                <div class="hero-meta">
+                    <span class="chip">Training profile: Plastic + reconstructive surgery</span>
+                    <span class="chip">All hospitals/universities covered through official directories</span>
+                    <span class="chip">Status date: May 26, 2026</span>
+                </div>
+                <div class="hero-actions" style="margin-top:18px;">
+                    <a class="action primary" href="#programs">Browse major hospital programs</a>
+                    <a class="action" href="#directories">Use nationwide directories</a>
+                </div>
+            </div>
+
+            <aside class="hero-panel">
+                <div class="glass">
+                    <h2>Fast read</h2>
+                    <ul>
+                        <li>ASRM is the best starting point for U.S. microsurgery programs.</li>
+                        <li>ASSH and NRMP remain the cleanest path for hand fellowships.</li>
+                        <li>Facial plastic and cosmetic tracks have separate national systems.</li>
+                    </ul>
+                </div>
+                <div class="glass">
+                    <h3>Reality check</h3>
+                    <p>
+                        A static page cannot truthfully maintain every opening at every U.S. hospital. The durable way to
+                        cover "all hospitals" is to start from the official directories below, then confirm each target
+                        program on the hospital's own fellowship page.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="section">
+            <div class="stats">
+                <div class="stat">
+                    <strong>70</strong>
+                    <span>Records shown in the current ASRM microsurgery fellowship search.</span>
+                </div>
+                <div class="stat">
+                    <strong>65+</strong>
+                    <span>Facial plastic positions reported by the current AAFPRS fellowship site.</span>
+                </div>
+                <div class="stat">
+                    <strong>17</strong>
+                    <span>Burn fellowships shown in the current ABA fellowship listing.</span>
+                </div>
+                <div class="stat">
+                    <strong>All U.S.</strong>
+                    <span>Hospital and university coverage depends on the official national directories below.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="directories">
+            <div class="section-header">
+                <div>
+                    <h2>All-Hospital Directories</h2>
+                    <p>
+                        These official sources are the only realistic way to cover all U.S. hospitals and universities.
+                        They are more reliable than any manually maintained list because they update when programs open,
+                        change match participation, or disappear.
+                    </p>
+                </div>
+            </div>
+
+            <div class="directory-grid">
+                <article class="card">
+                    <div class="card-top">
+                        <h3>ASRM Microsurgery Search</h3>
+                        <span class="pill teal">Microsurgery</span>
+                    </div>
+                    <p class="muted">
+                        Official American Society for Reconstructive Microsurgery search tool. The current search page
+                        shows 70 fellowship records and links each program to its own site.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best use</strong> Find nearly all U.S. microsurgery programs in one place.</div>
+                        <div class="mini-item"><strong>Track</strong> Mostly non-ACGME programs, often tied to SF Match.</div>
+                        <div class="mini-item"><strong>Link</strong> <a href="https://www.microsurg.org/education/fellowships/fellowship-search/" target="_blank" rel="noreferrer">Open ASRM directory</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>ASSH Fellowship Directory</h3>
+                        <span class="pill navy">Hand Surgery</span>
+                    </div>
+                    <p class="muted">
+                        Official hand fellowship directory from the American Society for Surgery of the Hand. Useful for
+                        hospital-by-hospital hand program review.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best use</strong> Build a complete hand fellowship target list.</div>
+                        <div class="mini-item"><strong>Track</strong> Mostly ACGME-accredited hand fellowships.</div>
+                        <div class="mini-item"><strong>Link</strong> <a href="https://myaccount.assh.org/FellowshipDirectory" target="_blank" rel="noreferrer">Open ASSH directory</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>NRMP Participating Fellowships</h3>
+                        <span class="pill gold">Match Systems</span>
+                    </div>
+                    <p class="muted">
+                        Official NRMP fellowship landing page. Use this to confirm which specialties, including hand
+                        surgery, are currently participating in an NRMP fellowship match.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best use</strong> Confirm match participation and process.</div>
+                        <div class="mini-item"><strong>Track</strong> Hand Surgery Match and many others.</div>
+                        <div class="mini-item"><strong>Link</strong> <a href="https://www.nrmp.org/fellowship-applicants/participating-fellowships/" target="_blank" rel="noreferrer">Open NRMP page</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>AAFPRS Fellowship Site</h3>
+                        <span class="pill rose">Facial Plastic</span>
+                    </div>
+                    <p class="muted">
+                        The current AAFPRS fellowship website reports 65+ positions each year and publishes its program
+                        descriptions handbook.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best use</strong> Review facial plastic programs by site and director.</div>
+                        <div class="mini-item"><strong>Track</strong> Facial plastic and reconstructive surgery.</div>
+                        <div class="mini-item"><strong>Link</strong> <a href="https://fellowships.aafprs.org/" target="_blank" rel="noreferrer">Open AAFPRS site</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>AACS Fellowship Directory</h3>
+                        <span class="pill gold">Cosmetic</span>
+                    </div>
+                    <p class="muted">
+                        Official American Academy of Cosmetic Surgery directory for general cosmetic surgery fellowship
+                        program directors and program descriptions.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best use</strong> Find cosmetic fellowship sites outside the hospital-only academic track.</div>
+                        <div class="mini-item"><strong>Track</strong> General and facial cosmetic surgery fellowship programs.</div>
+                        <div class="mini-item"><strong>Link</strong> <a href="https://www.cosmeticsurgery.org/page/FellowshipDirectory" target="_blank" rel="noreferrer">Open AACS directory</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>ECFMG Pathways + IMG Guidance</h3>
+                        <span class="pill green">Eligibility</span>
+                    </div>
+                    <p class="muted">
+                        The current ECFMG Pathways pages explain the certification steps needed for ACGME access and
+                        certificate expiration timing for IMGs.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best use</strong> Check Step 1, Step 2 CK, Pathway and OET requirements.</div>
+                        <div class="mini-item"><strong>Track</strong> Required background process for many programs.</div>
+                        <div class="mini-item"><strong>Link</strong> <a href="https://new.ecfmg.org/certification-pathways/" target="_blank" rel="noreferrer">Open ECFMG pathways</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>ABA Burn Fellowship Listing</h3>
+                        <span class="pill rose">Burn</span>
+                    </div>
+                    <p class="muted">
+                        The American Burn Association's current fellowship search lists 17 results and lets you filter
+                        by verification status, start date, focus area, and whether international applicants are welcome.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best use</strong> Find burn fellowships and wound-heavy acute burn programs nationally.</div>
+                        <div class="mini-item"><strong>Track</strong> Burn, critical care, reconstruction and wound care.</div>
+                        <div class="mini-item"><strong>Link</strong> <a href="https://www.ameriburn.org/burn-care-team/careers/find-a-fellowship" target="_blank" rel="noreferrer">Open ABA fellowship listing</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>ACGME Public Program Search</h3>
+                        <span class="pill navy">ACGME</span>
+                    </div>
+                    <p class="muted">
+                        Use the ACGME public program search to confirm accredited fellowship programs when you want to
+                        separate ACGME options from non-ACGME institutional fellowships.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best use</strong> Accreditation confirmation across specialties.</div>
+                        <div class="mini-item"><strong>Track</strong> ACGME-accredited fellowships.</div>
+                        <div class="mini-item"><strong>Link</strong> <a href="https://apps.acgme.org/ads/Public/Programs/Search" target="_blank" rel="noreferrer">Open ACGME search</a></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="all-hospitals">
+            <div class="section-header">
+                <div>
+                    <h2>All Hospitals And Universities</h2>
+                    <p>
+                        If your goal is literal nationwide coverage, this is the core logic of the page: every hospital
+                        or university program should be discovered from its specialty's official directory first, then
+                        verified on the institution's own website second.
+                    </p>
+                </div>
+            </div>
+
+            <div class="coverage-grid">
+                <article class="card">
+                    <div class="card-top">
+                        <h3>What "all hospitals" means here</h3>
+                        <span class="pill navy">Coverage model</span>
+                    </div>
+                    <p class="muted">
+                        A static HTML file cannot truthfully maintain current openings for every U.S. hospital and
+                        university. The durable solution is a two-step system.
+                    </p>
+                    <ul class="coverage-list">
+                        <li>Step 1: use the official directory for the specialty.</li>
+                        <li>Step 2: open the hospital or university program page for the latest details.</li>
+                        <li>Step 3: confirm positions, dates, visa policy and eligibility directly on that page.</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>Specialties covered nationally</h3>
+                        <span class="pill teal">Nationwide</span>
+                    </div>
+                    <p class="muted">
+                        These sources collectively cover the full hospital or university landscape much better than any
+                        hand-built list.
+                    </p>
+                    <ul class="coverage-list">
+                        <li>Microsurgery: ASRM directory</li>
+                        <li>Hand surgery: ASSH directory plus NRMP participation pages</li>
+                        <li>Facial plastic: AAFPRS fellowship site</li>
+                        <li>Cosmetic surgery: AACS fellowship directory</li>
+                        <li>ACGME track discovery: ACGME public program search</li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="specialty-matrix">
+                <article class="card">
+                    <div class="card-top">
+                        <h3>Microsurgery</h3>
+                        <span class="pill teal">All U.S. programs</span>
+                    </div>
+                    <p class="muted">
+                        Use the ASRM fellowship search as the national hospital and university list for microsurgery.
+                        It is the strongest official source for institutions offering this training.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>National source</strong> <a href="https://www.microsurg.org/education/fellowships/fellowship-search/" target="_blank" rel="noreferrer">ASRM microsurgery fellowship search</a></div>
+                        <div class="mini-item"><strong>Includes</strong> Academic hospitals, cancer centers, private systems, and high-volume reconstructive centers</div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>Hand Surgery</h3>
+                        <span class="pill navy">All U.S. programs</span>
+                    </div>
+                    <p class="muted">
+                        Use ASSH plus NRMP and ACGME when you want the broadest and cleanest list of hospital-based hand fellowship programs in the United States.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>National source</strong> <a href="https://myaccount.assh.org/FellowshipDirectory" target="_blank" rel="noreferrer">ASSH fellowship directory</a></div>
+                        <div class="mini-item"><strong>Cross-check</strong> <a href="https://www.nrmp.org/fellowship-applicants/participating-fellowships/" target="_blank" rel="noreferrer">NRMP participating fellowships</a> and <a href="https://apps.acgme.org/ads/Public/Programs/Search" target="_blank" rel="noreferrer">ACGME search</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>Burn</h3>
+                        <span class="pill rose">All U.S. programs</span>
+                    </div>
+                    <p class="muted">
+                        Use the American Burn Association fellowship listing for nationwide burn opportunities. The current official listing shows 17 results and includes filters for verification and international applicants.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>National source</strong> <a href="https://www.ameriburn.org/burn-care-team/careers/find-a-fellowship" target="_blank" rel="noreferrer">ABA burn fellowship listing</a></div>
+                        <div class="mini-item"><strong>Cross-check</strong> <a href="https://www.ameriburn.org/" target="_blank" rel="noreferrer">ABA burn center directory</a></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>Facial Plastic</h3>
+                        <span class="pill gold">All U.S. programs</span>
+                    </div>
+                    <p class="muted">
+                        Use the AAFPRS site for all participating hospital and university facial plastic fellowship opportunities.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>National source</strong> <a href="https://fellowships.aafprs.org/" target="_blank" rel="noreferrer">AAFPRS fellowship site</a></div>
+                        <div class="mini-item"><strong>Current note</strong> Official site reports 65+ positions each year</div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>Aesthetic / Cosmetic</h3>
+                        <span class="pill gold">All U.S. programs</span>
+                    </div>
+                    <p class="muted">
+                        Use the American Academy of Cosmetic Surgery fellowship directory for aesthetic and cosmetic opportunities, especially outside standard hospital-only academic pathways.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>National source</strong> <a href="https://www.cosmeticsurgery.org/page/FellowshipDirectory" target="_blank" rel="noreferrer">AACS fellowship directory</a></div>
+                        <div class="mini-item"><strong>Best for</strong> Cosmetic fellowships, facial cosmetic tracks, and private-institution programs</div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <h3>Craniofacial, Lymphatic, Orthoplastic, Research</h3>
+                        <span class="pill green">Mixed pathways</span>
+                    </div>
+                    <p class="muted">
+                        These often do not have one single complete national hospital directory. The best approach is to
+                        combine specialty society sources, SF Match or ACGME where relevant, and direct institutional pages.
+                    </p>
+                    <div class="mini-list">
+                        <div class="mini-item"><strong>Best path</strong> Start with the large verified hospital cards below, then expand through each specialty's lead society or match platform</div>
+                        <div class="mini-item"><strong>Cross-check</strong> <a href="https://www.sfmatch.org/" target="_blank" rel="noreferrer">SF Match</a> and <a href="https://apps.acgme.org/ads/Public/Programs/Search" target="_blank" rel="noreferrer">ACGME search</a></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="programs">
+            <div class="section-header">
+                <div>
+                    <h2>Major Hospital Opportunities</h2>
+                    <p>
+                        These cards point to current hospital or institutional pages rather than copied secondary lists.
+                        The emphasis here is on larger, higher-volume hospitals and major university systems.
+                    </p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input id="searchInput" type="search" placeholder="Search hospital, city, specialty, opportunity, visa note...">
+                <select id="specialtyFilter">
+                    <option value="all">All specialties</option>
+                    <option value="microsurgery">Microsurgery</option>
+                    <option value="hand">Hand</option>
+                    <option value="craniofacial">Craniofacial</option>
+                    <option value="facial-plastic">Facial plastic</option>
+                    <option value="burn">Burn</option>
+                    <option value="aesthetic">Aesthetic</option>
+                    <option value="mohs">Mohs / derm onc</option>
+                    <option value="lymphatic">Lymphatic / supermicrosurgery</option>
+                    <option value="orthoplastic">Orthoplastic / limb salvage</option>
+                    <option value="research">Research</option>
+                    <option value="gender">Gender + reconstructive</option>
+                </select>
+                <select id="trackFilter">
+                    <option value="all">All track types</option>
+                    <option value="non-acgme">Non-ACGME / clinical instructorship</option>
+                    <option value="acgme">ACGME</option>
+                    <option value="research">Research</option>
+                </select>
+                <select id="visaFilter">
+                    <option value="all">All visa notes</option>
+                    <option value="friendly">Some IMG/visa path noted</option>
+                    <option value="none">No visa sponsorship stated</option>
+                    <option value="verify">Verify directly</option>
+                </select>
+                <div class="count" id="resultCount">0 programs</div>
+            </div>
+
+            <div class="program-grid" id="programGrid"></div>
+        </section>
+
+        <section class="section">
+            <div class="note">
+                <h3>How to actually use this page</h3>
+                <p>
+                    Start with the specialty-wide directories so you do not miss any hospital or university. Then use
+                    the major-hospital cards here to prioritize where to spend time first. For a plastic surgeon trained
+                    outside the U.S., the most pragmatic first wave is usually microsurgery, research, and other
+                    non-ACGME pathways while you complete Step 2 CK and the ECFMG pathway requirements for later ACGME
+                    applications.
+                </p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Sources were verified against official organization or hospital pages on May 26, 2026 where possible.
+            Some official program pages still display 2025-cycle dates, so this UI now flags those cases rather than
+            treating them as current openings. Program availability, visa sponsorship, deadlines and match participation
+            can change quickly. Always confirm final details on the linked source page before applying.
+        </footer>
+    </main>
+
+    <script>
+        const programs = [
+            {
+                hospital: "NYU Langone Health",
+                location: "New York, New York",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "friendly",
+                visaLabel: "IMG / ECFMG note present",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Plastic Surgery Microsurgery Fellowship",
+                summary: "NYU Langone states that fellows train across Tisch Hospital, Kimmel Pavilion, Bellevue, the Manhattan VA, and Memorial Sloan Kettering, with an overall caseload of 250 to 300 free flap procedures.",
+                fit: "Large private academic system with very high volume and multiple affiliated hospitals.",
+                details: [
+                    "250 to 300 free flap procedures overall",
+                    "12-month fellowship from July 1 through June 30",
+                    "International graduates must hold a current ECFMG certificate"
+                ],
+                link: "https://med.nyu.edu/departments-institutes/plastic-surgery/education/fellowships/microsurgery-fellowship",
+                source: "Official NYU Langone page"
+            },
+            {
+                hospital: "University of Pennsylvania / Penn Medicine",
+                location: "Philadelphia, Pennsylvania",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Large multi-hospital program confirmed",
+                statusTone: "green",
+                title: "Microvascular Reconstructive Surgery Fellowship",
+                summary: "Penn Medicine states that the microvascular reconstructive surgery fellowship has grown to five fellows and spans seven different entities within and outside the Penn Medicine Health System.",
+                fit: "One of the stronger large-system options if you want sheer case breadth across multiple hospitals.",
+                details: [
+                    "Five fellows in the 2023-2024 academic year on the current page",
+                    "Seven clinical entities involved",
+                    "One clinical year with research opportunities"
+                ],
+                link: "https://www3.pennmedicine.org/departments-and-centers/department-of-surgery/education-and-training/fellowships/microvascular-reconstructive-surgery-fellowship",
+                source: "Official Penn Medicine page"
+            },
+            {
+                hospital: "Beth Israel Deaconess Medical Center / Harvard Medical School",
+                location: "Boston, Massachusetts",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Reconstructive Microsurgery Fellowship",
+                summary: "BIDMC states that more than 150 microsurgical procedures are performed per year and that the one-year fellowship includes an academic appointment as a clinical fellow at Harvard Medical School.",
+                fit: "Large Boston academic target with strong breast, lymphatic, head and neck, and lower-extremity reconstruction exposure.",
+                details: [
+                    "More than 150 microsurgical procedures per year",
+                    "One-year fellowship beginning July 1",
+                    "Academic appointment at Harvard Medical School"
+                ],
+                link: "https://bidmc.org/education-training/graduate/fellowships/reconstructive-microsurgery",
+                source: "Official BIDMC page"
+            },
+            {
+                hospital: "Stanford Medicine",
+                location: "Stanford, California",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical instructorship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current 2026 cycle posted",
+                statusTone: "green",
+                title: "Microsurgery Clinical Instructorship",
+                summary: "Official Stanford page states the 2027-2028 microsurgery clinical instructorship is open, with applications opening January 5, 2026, deadline March 16, 2026, interviews May 11, 2026, and two available positions.",
+                fit: "Strong fit for advanced microsurgery applicants seeking a high-volume academic reconstruction program.",
+                details: [
+                    "180+ free flaps per fellow",
+                    "Two positions listed",
+                    "SF Match Program ID 4954",
+                    "Clinical instructorship dates: August 1, 2027 to July 31, 2028"
+                ],
+                link: "https://med.stanford.edu/plasticsurgery/education/fellowship-overview/instructorship-microsurgery.html",
+                source: "Official Stanford page"
+            },
+            {
+                hospital: "UT MD Anderson Cancer Center",
+                location: "Houston, Texas",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "No fresh date posted on page",
+                statusTone: "gold",
+                title: "Microvascular Reconstructive Surgery Fellowship",
+                summary: "MD Anderson describes this as one of the world's largest reconstructive microsurgery training programs, established in 1988 with more than 200 graduates.",
+                fit: "High-yield target for oncologic reconstruction, head and neck, breast, extremity and lymphedema exposure.",
+                details: [
+                    "Plastic surgery residency required",
+                    "Large oncologic reconstruction focus",
+                    "Clinical and research responsibilities",
+                    "Current page does not show a refreshed 2026 application window"
+                ],
+                link: "https://www.mdanderson.org/education-training/clinical-training/graduate-medical-education/residencies-fellowships/microvascular-reconstructive-surgery.html",
+                source: "Official MD Anderson page"
+            },
+            {
+                hospital: "University of Michigan Health",
+                location: "Ann Arbor, Michigan",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Reconstructive Microsurgery Fellowship",
+                summary: "Michigan states that its one-year microsurgery fellowship offers one position, 150-200 free tissue transfers over the year, and access to a section performing about 4,000 major operations annually.",
+                fit: "Very strong Midwest academic target with high operative scale and a formal microsurgery simulation curriculum.",
+                details: [
+                    "One position each year",
+                    "150-200 free tissue transfers",
+                    "Section performs about 4,000 major operations annually"
+                ],
+                link: "https://medschool.umich.edu/departments/surgery/sections/plastic-surgery/education/fellowships/microsurgery",
+                source: "Official University of Michigan page"
+            },
+            {
+                hospital: "UT Southwestern Medical Center",
+                location: "Dallas, Texas",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Microsurgery Fellowship",
+                summary: "UT Southwestern describes its microsurgery fellowship as part of one of the largest academic plastic surgery residency programs in the United States, with around 300 microsurgery cases per year and fellow involvement in roughly 180-200 cases.",
+                fit: "High-volume flagship Texas option with large academic infrastructure and Parkland trauma exposure.",
+                details: [
+                    "Around 300 microsurgery cases per year",
+                    "Fellow involved in roughly 180-200 cases",
+                    "Cases span Clements, Zale Lipshy, Children's Health and Parkland"
+                ],
+                link: "https://www.utsouthwestern.edu/departments/plastic-surgery/education-training/fellowships/microsurgery.html",
+                source: "Official UT Southwestern page"
+            },
+            {
+                hospital: "Medical College of Wisconsin / Froedtert Hospital / Children's Wisconsin",
+                location: "Milwaukee, Wisconsin",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "friendly",
+                visaLabel: "IMG / ECFMG note present",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Microsurgery Fellowship",
+                summary: "MCW states that its one-year reconstructive microsurgery fellowship includes oncologic and traumatic reconstruction, training at Froedtert Hospital and Children's Wisconsin, and accepts foreign-equivalent applicants with ECFMG certification.",
+                fit: "Strong Midwest option with explicit foreign-equivalent language and broad lymphatic, sarcoma, facial paralysis, breast and trauma reconstruction exposure.",
+                details: [
+                    "One-year fellowship started in 2009",
+                    "Training sites include Froedtert Hospital and Children's Wisconsin",
+                    "Foreign equivalent applicants require ECFMG certification"
+                ],
+                link: "https://www.mcw.edu/departments/plastic-surgery/education/fellowships/microsurgery-fellowship",
+                source: "Official MCW page"
+            },
+            {
+                hospital: "Johns Hopkins Hospital",
+                location: "Baltimore, Maryland",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "No fresh date posted on page",
+                statusTone: "gold",
+                title: "Reconstructive Microsurgical Fellowship Program",
+                summary: "Johns Hopkins offers a one-year clinical reconstructive microsurgery fellowship beginning each July and states that one fellow is accepted each year.",
+                fit: "Useful for applicants wanting academic reconstructive breadth plus research and progressive autonomy.",
+                details: [
+                    "One fellow per year",
+                    "100-200 free tissue transfers depending on fellow motivation",
+                    "ASRM match / SF Match pathway",
+                    "Candidates must have completed a plastic surgery residency"
+                ],
+                link: "https://www.hopkinsmedicine.org/plastic-reconstructive-surgery/education/reconstructive-microsurgery-fellowship",
+                source: "Official Johns Hopkins page"
+            },
+            {
+                hospital: "Memorial Sloan Kettering Cancer Center",
+                location: "New York, New York",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "friendly",
+                visaLabel: "IMG / visa note present",
+                status: "Current structure, deadline via SF Match",
+                statusTone: "green",
+                title: "Plastic and Reconstructive Microsurgery Fellowship",
+                summary: "MSK lists six positions, a one-year program, 250-300 elective free tissue transfers per year, and notes that foreign applicants must be ECFMG-certified and visa-eligible.",
+                fit: "Major oncologic reconstruction site with unusually large microsurgery volume.",
+                details: [
+                    "Six positions listed",
+                    "250-300 elective free tissue transfers yearly",
+                    "500+ breast reconstruction procedures",
+                    "Deadline is routed to SF Match rather than posted directly on the MSK page"
+                ],
+                link: "https://www.mskcc.org/hcp-education-training/fellowships/plastic-reconstructive-surgery",
+                source: "Official MSK page"
+            },
+            {
+                hospital: "Keck Medicine of USC",
+                location: "Los Angeles, California",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Reconstructive Microsurgery Fellowship",
+                summary: "USC states that its one-year fellowship exposes the fellow to all aspects of microsurgery, averages more than 150 flaps per year, and includes multiple hospital rotation sites across the USC system and partner hospitals.",
+                fit: "Large Los Angeles multi-hospital option with broad breast, trunk, extremity, lymphedema and head-and-neck exposure.",
+                details: [
+                    "Average operative experience exceeds 150 flaps per year",
+                    "Rotation sites include Keck, Norris, LA General, CHLA and Kaiser West LA",
+                    "Research opportunities available"
+                ],
+                link: "https://keck.usc.edu/surgery/training-education/fellowships/microsurgery-fellowship-program/",
+                source: "Official USC page"
+            },
+            {
+                hospital: "UCSF",
+                location: "San Francisco, California",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "none",
+                visaLabel: "No visa sponsorship stated",
+                status: "Current fellow roster posted",
+                statusTone: "green",
+                title: "Microsurgery Fellowship Program",
+                summary: "UCSF states that fellows complete at least 120 free flaps and highlights transgender surgery, breast reconstruction, orthopedic oncology, trauma, head and neck, and upper extremity nerve work.",
+                fit: "Large West Coast academic referral center with broad reconstructive scope, but a hard visa limitation on the official page.",
+                details: [
+                    "At least 120 free flaps",
+                    "Busy transgender, breast, trauma and orthopedic oncology reconstruction",
+                    "Official page says UCSF cannot sponsor visas for international applicants"
+                ],
+                link: "https://plasticsurgery.ucsf.edu/microsurgery-fellowship-program",
+                source: "Official UCSF page"
+            },
+            {
+                hospital: "UCLA Health",
+                location: "Los Angeles, California",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "none",
+                visaLabel: "No visa sponsorship stated",
+                status: "Page still references 2025 timing",
+                statusTone: "warn",
+                title: "Microsurgery Fellowship",
+                summary: "UCLA reports two microsurgery fellows per year, 180-200 free flaps per year and explicitly states it is unable to sponsor visas for international applicants.",
+                fit: "Good academic volume, but the posted visa restriction makes it a poor near-term target without U.S. work authorization.",
+                details: [
+                    "Two fellows per year",
+                    "180-200 free flaps per year",
+                    "SF Match application process",
+                    "Page says application deadline and interview dates will be released January 2025"
+                ],
+                link: "https://www.uclahealth.org/departments/surgery/education/fellowships/plastic-surgery/microsurgery-fellowship",
+                source: "Official UCLA page"
+            },
+            {
+                hospital: "Cedars-Sinai",
+                location: "Los Angeles, California",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current program overview posted",
+                statusTone: "green",
+                title: "Complex Reconstruction and Microsurgery Fellowship",
+                summary: "Cedars-Sinai describes a complex reconstruction and microsurgery fellowship with exposure to breast, extremity, peripheral nerve, brachial plexus, lymphatic, gender-affirming, head and neck, chest, abdomen and spinal reconstruction.",
+                fit: "Large Los Angeles tertiary center with unusually broad reconstruction categories on one page.",
+                details: [
+                    "Peripheral nerve and brachial plexus exposure",
+                    "Gender-affirming and lymphatic surgery included",
+                    "Broad chest, abdomen and spinal reconstruction exposure"
+                ],
+                link: "https://www.cedars-sinai.edu/education/graduate-medical/fellowship/complex-reconstruction-microsurgery.html",
+                source: "Official Cedars-Sinai page"
+            },
+            {
+                hospital: "Moffitt Cancer Center",
+                location: "Tampa, Florida",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current program overview posted",
+                statusTone: "green",
+                title: "Reconstructive Oncology and Microsurgery Fellowship",
+                summary: "Moffitt presents a reconstructive oncology and microsurgery fellowship at a major cancer center with dedicated head and neck, breast, sarcoma, melanoma and lymphedema reconstructive exposure.",
+                fit: "Strong private cancer-center option if you want oncologic reconstruction rather than general plastics breadth.",
+                details: [
+                    "Cancer-center focused reconstructive pathway",
+                    "Head and neck, breast, sarcoma and melanoma reconstruction",
+                    "Lymphedema surgery exposure included"
+                ],
+                link: "https://www.moffitt.org/education/medical-education/our-training-programs/graduate-medical-education-residency-and-fellowship/reconstructive-oncology-microsurgery-fellowship/",
+                source: "Official Moffitt page"
+            },
+            {
+                hospital: "City of Hope",
+                location: "Duarte, California",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Non-ACGME",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current program and application pages posted",
+                statusTone: "green",
+                title: "Reconstructive Microsurgery Fellowship Program",
+                summary: "City of Hope describes a one-year non-ACGME reconstructive microsurgery fellowship with cancer-related defect reconstruction, lymphatic supermicrosurgery, nerve repair and mentored research.",
+                fit: "Large NCI-designated cancer center option for applicants prioritizing oncologic reconstruction and supermicrosurgery.",
+                details: [
+                    "One-year non-ACGME program",
+                    "Breast, head and neck, extremity and torso cancer reconstruction",
+                    "Application page says plastic surgery residents in U.S. accredited programs are preferred, with other qualified backgrounds considered"
+                ],
+                link: "https://www.cityofhope.org/academics/graduate-medical-education/clinical-residency-and-fellowships/reconstructive-microsurgery-fellowship-program",
+                source: "Official City of Hope page"
+            },
+            {
+                hospital: "Cleveland Clinic",
+                location: "Cleveland, Ohio",
+                specialty: "research",
+                specialtyLabel: "Research",
+                track: "research",
+                trackLabel: "Dedicated research",
+                visa: "friendly",
+                visaLabel: "IMG / funding path noted",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Plastic Surgery Research Fellowship",
+                summary: "Cleveland Clinic states that 2-3 funded positions are available annually, typically for one year, and that international applicants may be considered for unfunded positions with documented external funding.",
+                fit: "Strong bridge option for international plastic surgeons who need U.S. research output and microsurgery-lab exposure.",
+                details: [
+                    "2-3 funded positions annually",
+                    "International MDs may apply if TOEFL requirements are satisfied",
+                    "Microsurgery lab participation is built into the program"
+                ],
+                link: "https://my.clevelandclinic.org/departments/dermatology-plastic-surgery/medical-professionals/plastic-surgery-research-fellowship",
+                source: "Official Cleveland Clinic page"
+            },
+            {
+                hospital: "Cleveland Clinic",
+                location: "Cleveland, Ohio",
+                specialty: "aesthetic",
+                specialtyLabel: "Aesthetic",
+                track: "non-acgme",
+                trackLabel: "Approved fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Aesthetic Plastic Surgery Fellowship",
+                summary: "Cleveland Clinic describes a one-year aesthetic fellowship approved by The Aesthetic Society and notes that the department also houses microsurgery, craniofacial and research fellowships.",
+                fit: "Useful private-institution aesthetic option if you want a major academic center rather than a purely cosmetic private practice pathway.",
+                details: [
+                    "One-year post-graduate fellowship",
+                    "Approved by The Aesthetic Society",
+                    "Institution also reports microsurgery, craniofacial and research fellowships"
+                ],
+                link: "https://my.clevelandclinic.org/departments/dermatology-plastic-surgery/medical-professionals/aesthetic-plastic-surgery-fellowship",
+                source: "Official Cleveland Clinic page"
+            },
+            {
+                hospital: "Cleveland Clinic",
+                location: "Cleveland, Ohio",
+                specialty: "lymphatic",
+                specialtyLabel: "Lymphatic / supermicrosurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Lymphatic Supermicrosurgery Fellowship Program",
+                summary: "Cleveland Clinic posts a dedicated lymphatic supermicrosurgery fellowship focused on pioneering lymphatic surgery and associated research.",
+                fit: "High-value niche option if your microsurgery background can be positioned toward lymphedema and supermicrosurgery.",
+                details: [
+                    "Dedicated lymphatic supermicrosurgery track",
+                    "Strong innovation and research emphasis",
+                    "Private quaternary referral center"
+                ],
+                link: "https://my.clevelandclinic.org/departments/dermatology-plastic-surgery/medical-professionals/lymphatic-supermicrosurgery-fellowship",
+                source: "Official Cleveland Clinic page"
+            },
+            {
+                hospital: "University of Pittsburgh Medical Center",
+                location: "Pittsburgh, Pennsylvania",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "No fresh date posted on page",
+                statusTone: "gold",
+                title: "Microsurgery Fellowship",
+                summary: "UPMC describes a 12-month microvascular reconstructive surgery fellowship for one trainee per year with 100-150 estimated microsurgical free flaps annually.",
+                fit: "Strong academic reconstruction target with broad head and neck, breast and limb experience.",
+                details: [
+                    "One trainee per year",
+                    "100-150 free flaps yearly",
+                    "Clinical outcomes research encouraged",
+                    "Head and neck, breast and limb-salvage exposure on the official page"
+                ],
+                link: "https://www.plasticsurgery.pitt.edu/education/clinical-fellowship-programs/microsurgery-fellowship",
+                source: "Official UPMC page"
+            },
+            {
+                hospital: "Washington University in St. Louis",
+                location: "St. Louis, Missouri",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current annual timing pattern posted",
+                statusTone: "green",
+                title: "Microsurgery Fellowship",
+                summary: "WashU presents a one-year interdisciplinary microsurgery fellowship spanning plastic and orthopaedic surgery, with application registration beginning in January through SF Match.",
+                fit: "Good option if orthoplastic and limb-salvage exposure matters.",
+                details: [
+                    "Interdisciplinary plastic + orthopaedic model",
+                    "Limb salvage and cancer reconstruction emphasis",
+                    "Research collaboration available",
+                    "Official page says interviews are held in May"
+                ],
+                link: "https://plasticsurgery.wustl.edu/education/orthoplastic-microsurgery-fellowship/",
+                source: "Official WashU page"
+            },
+            {
+                hospital: "Yale School of Medicine",
+                location: "New Haven, Connecticut",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Program lineup confirmed",
+                statusTone: "green",
+                title: "Breast Microsurgery Fellowship",
+                summary: "Yale states that its plastic and reconstructive surgery division currently offers breast microsurgery, craniofacial and hand fellowships.",
+                fit: "Useful target if you want a hospital offering several adjacent plastic surgery fellowship options in one department.",
+                details: [
+                    "Part of Yale's three-fellowship plastic surgery lineup",
+                    "Academic environment",
+                    "Can be paired with craniofacial and hand targets at same institution",
+                    "Official page describes the microsurgery track as high-volume with a breast reconstruction focus"
+                ],
+                link: "https://medicine.yale.edu/surgery/education/fellowships/plastic-surgery/microsurgery/",
+                source: "Official Yale page"
+            },
+            {
+                hospital: "Yale School of Medicine",
+                location: "New Haven, Connecticut",
+                specialty: "craniofacial",
+                specialtyLabel: "Craniofacial",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Program lineup confirmed",
+                statusTone: "green",
+                title: "Craniofacial Surgery Fellowship",
+                summary: "Yale describes its craniofacial fellowship as a multidisciplinary program covering the breadth needed for a facial plastic and craniofacial surgery career.",
+                fit: "Good for applicants wanting reconstructive face and pediatric craniofacial depth.",
+                details: [
+                    "Multidisciplinary structure",
+                    "Part of Yale plastic surgery fellowship group",
+                    "Same institutional platform as Yale microsurgery and hand"
+                ],
+                link: "https://medicine.yale.edu/surgery/education/fellowships/plastic-surgery/craniofacial/",
+                source: "Official Yale page"
+            },
+            {
+                hospital: "Johns Hopkins Hospital",
+                location: "Baltimore, Maryland",
+                specialty: "craniofacial",
+                specialtyLabel: "Craniofacial",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Detailed requirements posted",
+                statusTone: "green",
+                title: "Craniofacial Surgery Fellowship Program",
+                summary: "Johns Hopkins states the goal of this fellowship is to provide experience in the practice and techniques of facial reconstructive and plastic surgery.",
+                fit: "Strong institutional name for craniofacial applicants who also want other Hopkins reconstructive tracks nearby.",
+                details: [
+                    "One fellow accepted per year",
+                    "Typically 12 to 15 people apply",
+                    "SF Craniofacial Match Program #412.67"
+                ],
+                link: "https://www.hopkinsmedicine.org/plastic-reconstructive-surgery/education/craniofacial-surgery-fellowship-program",
+                source: "Official Johns Hopkins page"
+            },
+            {
+                hospital: "Johns Hopkins Burn Center",
+                location: "Baltimore, Maryland",
+                specialty: "burn",
+                specialtyLabel: "Burn",
+                track: "non-acgme",
+                trackLabel: "Burn fellowship",
+                visa: "friendly",
+                visaLabel: "IMG considered with ECFMG",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Burn Fellowship Program",
+                summary: "Johns Hopkins states that its Burn Center offers a 1-2 year burn fellowship with acute and reconstructive burn experience, a strong research emphasis, and that international medical graduates are considered with appropriate qualifications and ECFMG certification.",
+                fit: "Strong burn option for plastic surgeons because the official page explicitly includes reconstructive burns and IMG consideration.",
+                details: [
+                    "1-2 year burn fellowship",
+                    "Plastic or general surgery background accepted",
+                    "Typically around 70 physicians apply"
+                ],
+                link: "https://www.hopkinsmedicine.org/plastic-reconstructive-surgery/education/burn-fellowship-program",
+                source: "Official Johns Hopkins page"
+            },
+            {
+                hospital: "UT Southwestern / Parkland",
+                location: "Dallas, Texas",
+                specialty: "burn",
+                specialtyLabel: "Burn",
+                track: "acgme",
+                trackLabel: "Critical care / burn track",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Surgical Critical Care Fellowship: Burn, Trauma, Acute and Critical Care",
+                summary: "UT Southwestern's fellowship sits inside its Burn, Trauma, Acute and Critical Care Surgery division and is tied to one of the best-known burn systems in the country through Parkland.",
+                fit: "Important option if you want major burn exposure from a nationally recognized trauma and burn environment.",
+                details: [
+                    "Parkland burn and trauma ecosystem",
+                    "Surgical critical care board-qualification pathway",
+                    "Burn-focused academic division with international recognition stated on the page"
+                ],
+                link: "https://www.utsouthwestern.edu/departments/surgery/divisions-sections/btacc/fellowship/",
+                source: "Official UT Southwestern page"
+            },
+            {
+                hospital: "Wake Forest University School of Medicine",
+                location: "Winston-Salem, North Carolina",
+                specialty: "burn",
+                specialtyLabel: "Burn",
+                track: "acgme",
+                trackLabel: "Critical care / burn-aligned",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Acute Care Surgery and Surgical Critical Care Fellowship",
+                summary: "Wake Forest states that its two-year acute care surgery and surgical critical care fellowship aligns with ABA burn fellowship criteria and provides comprehensive training in burn surgery.",
+                fit: "Important North Carolina option for applicants who want burn exposure within a formal critical-care-based pathway.",
+                details: [
+                    "Two-year fellowship",
+                    "Aligns with ABA burn fellowship criteria",
+                    "Includes burn surgery, trauma surgery and emergency general surgery"
+                ],
+                link: "https://school.wakehealth.edu/education-and-training/residencies-and-fellowships/acute-care-surgery-and-surgical-critical-care-fellowship",
+                source: "Official Wake Forest page"
+            },
+            {
+                hospital: "UNC Health / North Carolina Jaycee Burn Center",
+                location: "Chapel Hill, North Carolina",
+                specialty: "burn",
+                specialtyLabel: "Burn",
+                track: "non-acgme",
+                trackLabel: "Burn fellowship tracks",
+                visa: "friendly",
+                visaLabel: "IMG / visa path noted",
+                status: "Current 2028-2029 cycle posted",
+                statusTone: "green",
+                title: "Burn Fellowship",
+                summary: "UNC posts a dedicated burn fellowship page with three tracks: a one-year combined burn/surgical critical care fellowship, a one-year non-ACGME burn surgery fellowship, and a two-year combined burn/trauma/acute care surgery critical care fellowship.",
+                fit: "This is a major North Carolina burn opportunity because the page explicitly includes a non-ACGME burn surgery track and says plastic surgery residents are encouraged to apply.",
+                details: [
+                    "Three tracks listed on the official page",
+                    "Plastic surgery residents encouraged to apply to the one-year non-ACGME burn surgery fellowship",
+                    "2028-2029 cycle dates posted: applications November 1, 2026 to January 15, 2027"
+                ],
+                link: "https://www.med.unc.edu/surgery/burn/education/burn-fellowship/",
+                source: "Official UNC Burn Center page"
+            },
+            {
+                hospital: "Vanderbilt University Medical Center",
+                location: "Nashville, Tennessee",
+                specialty: "burn",
+                specialtyLabel: "Burn",
+                track: "acgme",
+                trackLabel: "Burn fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Burn Fellowship",
+                summary: "Vanderbilt states that its burn fellowship is a two-year program combining an ACGME-approved surgical critical care program with a dedicated burn fellowship, and notes that its ABA-verified burn service admits about 650 patients per year with around 1,000 operative cases.",
+                fit: "High-volume Southeastern burn option with strong operative and ICU intensity.",
+                details: [
+                    "Two-year burn fellowship",
+                    "ABA-verified burn center",
+                    "Around 650 burn patients and about 1,000 operative cases annually"
+                ],
+                link: "https://www.vumc.org/burn/residentfellow-education",
+                source: "Official Vanderbilt page"
+            },
+            {
+                hospital: "UC Davis Health / Shriners Children's Northern California",
+                location: "Sacramento, California",
+                specialty: "burn",
+                specialtyLabel: "Burn",
+                track: "non-acgme",
+                trackLabel: "Burn surgery fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Burn Surgery Fellowship Program",
+                summary: "UC Davis states that its regional burn center and Shriners Children's Northern California jointly offer three fellowship positions per year, including two combined ACGME surgical critical care/burn positions and one non-ACGME burn surgery fellowship.",
+                fit: "Excellent West Coast burn option because the page clearly separates ACGME and non-ACGME tracks and includes reconstructive burn surgery.",
+                details: [
+                    "Three fellowship positions per year",
+                    "Two ACGME combined burn/surgical critical care positions",
+                    "One non-ACGME burn surgery fellowship with burn reconstruction focus"
+                ],
+                link: "https://health.ucdavis.edu/burncenter/education/burn_fellowship.html",
+                source: "Official UC Davis page"
+            },
+            {
+                hospital: "MedStar Washington Hospital Center",
+                location: "Washington, District of Columbia",
+                specialty: "burn",
+                specialtyLabel: "Burn",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current 2026-2027 recruitment posted",
+                statusTone: "green",
+                title: "Burn Surgery Fellowship Program",
+                summary: "MedStar states that it is recruiting one burn surgery clinical fellow for academic year 2026-2027 at its ABA-verified burn center within the largest teaching hospital in the MedStar/Georgetown system.",
+                fit: "Good DC-region burn option with a clearly posted current recruitment cycle.",
+                details: [
+                    "Academic year 2026-2027 recruitment posted",
+                    "One BE/BC general surgeon or plastic surgeon slot",
+                    "Largest teaching hospital in the MedStar/Georgetown system"
+                ],
+                link: "https://www.medstarhealth.org/education/fellowship-programs/medstar-washington-hospital-center-burn-fellowship-program",
+                source: "Official MedStar page"
+            },
+            {
+                hospital: "UC San Diego Regional Burn Center",
+                location: "San Diego, California",
+                specialty: "burn",
+                specialtyLabel: "Burn",
+                track: "non-acgme",
+                trackLabel: "Burn fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Burn Fellowship Program",
+                summary: "UC San Diego posts a dedicated burn fellowship page describing a long-standing burn center with more than 400 admissions per year and a direct email application process.",
+                fit: "Useful West Coast burn option with a direct program page and substantial annual burn volume.",
+                details: [
+                    "Burn center founded in 1973",
+                    "Over 400 admitted patients per year plus hundreds treated outpatient",
+                    "Direct application by email to the program coordinator"
+                ],
+                link: "https://surgery.ucsd.edu/divisions/trauma-burn/training/fellowship/burn/index.html",
+                source: "Official UC San Diego page"
+            },
+            {
+                hospital: "Mayo Clinic",
+                location: "Rochester, Minnesota",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "ACGME / match track",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Hand Surgery Fellowship",
+                summary: "Mayo states the Minnesota hand fellowship offers five positions each year and highlights its combined orthopedic and plastic surgery faculty depth.",
+                fit: "High-prestige hand target if you later meet ACGME-entry requirements and want a broad procedural volume.",
+                details: [
+                    "Five fellowship positions each year",
+                    "4,000 surgical procedures performed annually",
+                    "Orthopedic and plastic surgery faculty involvement"
+                ],
+                link: "https://college.mayo.edu/academics/residencies-and-fellowships/hand-surgery-fellowship-minnesota/",
+                source: "Official Mayo page"
+            },
+            {
+                hospital: "Henry Ford St. John Hospital",
+                location: "Detroit, Michigan",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "Hand and microsurgery fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Hand Surgery Fellowship",
+                summary: "Henry Ford St. John posts a one-year ACGME-accredited hand and microsurgery fellowship that accepts two board-eligible general, plastic or orthopedic surgeons each year.",
+                fit: "Good Michigan option if you want explicit hand-and-microsurgery branding rather than a pure orthopaedic hand page.",
+                details: [
+                    "One-year ACGME-accredited fellowship",
+                    "Accepts two fellows each year",
+                    "General, plastic or orthopedic surgery backgrounds accepted"
+                ],
+                link: "https://www.henryford.com/hcp/med-ed/residencies-fellowships/st-john/hand-surgery",
+                source: "Official Henry Ford page"
+            },
+            {
+                hospital: "Brown University Health",
+                location: "Providence, Rhode Island",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "Hand fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Hand Fellowship",
+                summary: "Brown's orthopaedics department posts a dedicated hand fellowship page stating the program is open to orthopaedic, plastic, or general surgeons seeking independent hand and upper extremity practice training.",
+                fit: "Useful New England hand option with explicit plastic-surgery applicant eligibility on the direct fellowship page.",
+                details: [
+                    "Direct hand fellowship page",
+                    "Open to orthopaedic, plastic, or general surgeons",
+                    "Focus on independent hand and upper extremity practice preparation"
+                ],
+                link: "https://orthopaedics.med.brown.edu/education/fellowship-programs/hand",
+                source: "Official Brown page"
+            },
+            {
+                hospital: "Rush University Medical Center",
+                location: "Chicago, Illinois",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical instructor fellowship",
+                visa: "none",
+                visaLabel: "No J-1 visa stated",
+                status: "Current 2027-2028 cycle posted",
+                statusTone: "green",
+                title: "Microsurgery Fellowship",
+                summary: "Rush posts a reconstructive microsurgery fellow and clinical instructor position for July 1, 2027 through June 30, 2028 with SF Match application details and an April 30, 2026 deadline.",
+                fit: "Strong Chicago microsurgery option with lymphatic, nerve, gender-affirming and extremity reconstruction on one direct program page.",
+                details: [
+                    "SF Match program ID 7992",
+                    "April 30, 2026 application deadline and May 14, 2026 virtual interview date posted",
+                    "Official page says applicants requiring J-1 visas cannot be considered at this time"
+                ],
+                link: "https://www.rushu.rush.edu/education-training/graduate-medical-education/residency-programs/integrated-plastic-reconstructive-surgery-residency/microsurgery-fellowship",
+                source: "Official Rush page"
+            },
+            {
+                hospital: "Houston Methodist",
+                location: "Houston, Texas",
+                specialty: "mohs",
+                specialtyLabel: "Mohs / derm onc",
+                track: "acgme",
+                trackLabel: "ACGME fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Micrographic Surgery and Dermatologic Oncology Fellowship",
+                summary: "Houston Methodist posts a one-year ACGME-accredited micrographic surgery and dermatologic oncology fellowship with extensive Mohs surgery and reconstruction experience.",
+                fit: "Relevant reconstructive-adjacent option because the fellowship emphasizes complex reconstruction after dermatologic oncology procedures at a major private system.",
+                details: [
+                    "One-year ACGME-accredited fellowship",
+                    "Two fellows selected each year",
+                    "Faculty perform well over 4,000 Mohs procedures annually and fellows typically perform over 1,000 cases"
+                ],
+                link: "https://www.houstonmethodist.org/academic-institute/gme/micrographic-surgery-and-dermatologic-oncology-fellowship/",
+                source: "Official Houston Methodist page"
+            },
+            {
+                hospital: "Rush University Medical Center",
+                location: "Chicago, Illinois",
+                specialty: "gender",
+                specialtyLabel: "Gender + microsurgery",
+                track: "non-acgme",
+                trackLabel: "Gender surgery fellowship",
+                visa: "verify",
+                visaLabel: "Verify work authorization",
+                status: "Current 2026-2027 cycle posted",
+                statusTone: "green",
+                title: "Gender Affirmation Surgery Fellowship",
+                summary: "Rush posts a direct gender affirmation surgery fellowship page describing a one-year non-accredited fellowship with exposure to facial feminization, top and bottom surgery, including microvascular reconstruction.",
+                fit: "Strong Chicago gender-surgery option with direct plastic surgery fellowship framing and explicit reconstructive scope.",
+                details: [
+                    "One fellow selected for July 1, 2026 through June 30, 2027",
+                    "Includes facial feminization and top and bottom surgery",
+                    "Candidates must be ABPS board eligible and authorized to work in the U.S."
+                ],
+                link: "https://www.rushu.rush.edu/education-training/graduate-medical-education/residency-programs/integrated-plastic-reconstructive-surgery-residency/gender-affirmation-surgery-fellowship",
+                source: "Official Rush page"
+            },
+            {
+                hospital: "Brown University Health",
+                location: "Providence, Rhode Island",
+                specialty: "mohs",
+                specialtyLabel: "Mohs / derm onc",
+                track: "acgme",
+                trackLabel: "ACGME fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Mohs Fellowship Program",
+                summary: "Brown University Health offers a one-year ACGME-accredited Mohs Micrographic Surgery and Dermatologic Oncology fellowship across multiple Rhode Island sites.",
+                fit: "Useful adjacent reconstructive option with direct plastic surgery collaboration listed among the core faculty.",
+                details: [
+                    "One-year ACGME-accredited fellowship",
+                    "Held across East Providence, Warwick, and South Kingstown",
+                    "Core faculty list includes plastic surgery collaboration"
+                ],
+                link: "https://dermatology.med.brown.edu/education/mohs-fellowship-program",
+                source: "Official Brown page"
+            },
+            {
+                hospital: "Massachusetts General Hospital",
+                location: "Boston, Massachusetts",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "Hand fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Hand Surgery Fellowship",
+                summary: "Mass General states that it offers four fellowship positions each year, including two for surgeons trained in plastic surgery and two for surgeons trained in orthopaedic surgery.",
+                fit: "High-volume Boston hand target with direct plastic-track positions and strong microsurgery and peripheral nerve exposure.",
+                details: [
+                    "Four positions total each year",
+                    "Two positions reserved for plastic surgery-trained surgeons",
+                    "Includes microsurgery, peripheral nerve and complex reconstruction"
+                ],
+                link: "https://www.massgeneral.org/orthopaedics/education-and-training/fellowships/hand-surgery-fellowship",
+                source: "Official Mass General page"
+            },
+            {
+                hospital: "Beth Israel Deaconess Medical Center",
+                location: "Boston, Massachusetts",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "ACGME hand fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Hand and Microsurgery Fellowship",
+                summary: "BIDMC describes a one-year ACGME post-residency hand and microsurgery fellowship, formally merged into a combined ortho-plastic surgery hand fellowship program with a full complement of three hand fellows.",
+                fit: "Useful Boston option if you want a combined hand and upper-extremity micro track with strong cross-hospital exposure.",
+                details: [
+                    "One-year ACGME post-residency fellowship",
+                    "Combined ortho-plastic structure with three hand fellows",
+                    "Faculty exposure at BIDMC, New England Baptist, Boston Children's and Shriners"
+                ],
+                link: "https://www.bidmc.org/medical-education/medical-education-by-department/surgery/surgery-training-programs/plastic-and-reconstructive-surgery/hand-microsurgery-fellowship",
+                source: "Official BIDMC page"
+            },
+            {
+                hospital: "Northwestern Memorial Hospital / Feinberg",
+                location: "Chicago, Illinois",
+                specialty: "facial-plastic",
+                specialtyLabel: "Facial plastic",
+                track: "non-acgme",
+                trackLabel: "AAFPRS fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Facial Plastic and Reconstructive Surgery Fellowship",
+                summary: "Northwestern's otolaryngology department offers a dedicated facial plastic and reconstructive surgery fellowship aligned with AAFPRS training goals in cosmetic surgery, reconstructive surgery and research.",
+                fit: "Good Chicago facial plastics option at a major tertiary academic center with a direct fellowship page.",
+                details: [
+                    "Dedicated AAFPRS-style fellowship page",
+                    "Training in cosmetic surgery, reconstructive surgery and research",
+                    "Program director listed directly on the official page"
+                ],
+                link: "https://www.oto-hns.northwestern.edu/education/fellowship/facial-plastic-reconstructive-surgery/index.html",
+                source: "Official Northwestern page"
+            },
+            {
+                hospital: "Johns Hopkins Otolaryngology",
+                location: "Baltimore, Maryland",
+                specialty: "facial-plastic",
+                specialtyLabel: "Facial plastic",
+                track: "non-acgme",
+                trackLabel: "Fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Detailed requirements posted",
+                statusTone: "green",
+                title: "Facial Plastic and Reconstructive Surgery Fellowship",
+                summary: "Johns Hopkins describes a fellowship balanced between cosmetic and reconstructive surgery with experience in rhinoplasty, free tissue transfer, facial reanimation, trauma and Mohs reconstruction.",
+                fit: "Good facial plastic target for applicants who want real reconstructive breadth rather than an aesthetics-only year.",
+                details: [
+                    "Maryland license required",
+                    "Cosmetic and reconstructive surgery emphasized equally",
+                    "Research manuscript required",
+                    "No general otolaryngology call"
+                ],
+                link: "https://www.hopkinsmedicine.org/otolaryngology/education/facial-plastic-reconstructive-surgery-fellowship",
+                source: "Official Johns Hopkins page"
+            },
+            {
+                hospital: "NYU Langone Health",
+                location: "New York, New York",
+                specialty: "facial-plastic",
+                specialtyLabel: "Facial plastic",
+                track: "non-acgme",
+                trackLabel: "Fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Facial Plastic and Reconstructive Surgery Fellowship",
+                summary: "NYU Grossman School of Medicine offers the Allergan Foundation Fellowship in Facial Plastic and Reconstructive Surgery as a one-year fellowship in otolaryngology-head and neck surgery.",
+                fit: "Large private academic system with a formal facial plastics year in New York City.",
+                details: [
+                    "One-year fellowship",
+                    "Hosted in otolaryngology-head and neck surgery",
+                    "Private academic health system"
+                ],
+                link: "https://med.nyu.edu/departments-institutes/otolaryngology-head-neck-surgery/divisions-centers/facial-plastic-reconstructive-surgery/facial-plastic-reconstructive-surgery-fellowship",
+                source: "Official NYU Langone page"
+            },
+            {
+                hospital: "Johns Hopkins Hospital",
+                location: "Baltimore, Maryland",
+                specialty: "gender",
+                specialtyLabel: "Gender + microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Direct email application posted",
+                statusTone: "green",
+                title: "Complex Gender Surgery and Microsurgery Fellowship",
+                summary: "Johns Hopkins states this fellowship trains future leaders in complex reconstructive surgery, gender-affirming surgery and microsurgery, including microvascular phalloplasty and other transgender procedures.",
+                fit: "Niche but highly distinctive option if gender surgery and microsurgery overlap with your long-term academic goals.",
+                details: [
+                    "Microvascular phalloplasty exposure",
+                    "Multidisciplinary transgender surgery training",
+                    "Microsurgery-heavy reconstructive experience",
+                    "Applicants send CV plus two letters of recommendation to the coordinator"
+                ],
+                link: "https://www.hopkinsmedicine.org/plastic-reconstructive-surgery/education/complex-gender-microsurgery-fellowship",
+                source: "Official Johns Hopkins page"
+            },
+            {
+                hospital: "Mount Sinai Center for Transgender Medicine and Surgery",
+                location: "New York, New York",
+                specialty: "gender",
+                specialtyLabel: "Gender + microsurgery",
+                track: "non-acgme",
+                trackLabel: "Transgender surgical fellowship",
+                visa: "verify",
+                visaLabel: "Verify directly",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Transgender Surgical Fellowship",
+                summary: "Mount Sinai's education page describes a 12-month transgender surgical fellowship for fully trained plastic surgeons with exposure to the full breadth of gender-affirmation surgical procedures.",
+                fit: "Important New York gender-surgery option because Mount Sinai has one of the better-known dedicated transgender surgery fellowship structures.",
+                details: [
+                    "12-month program",
+                    "Open to fully trained plastic surgeons",
+                    "Includes chest wall, facial feminization and genital procedures"
+                ],
+                link: "https://www.mountsinai.org/locations/center-transgender-medicine-surgery/education",
+                source: "Official Mount Sinai page"
+            },
+            {
+                hospital: "Johns Hopkins Hospital",
+                location: "Baltimore, Maryland",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "ACGME",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Detailed requirements posted",
+                statusTone: "green",
+                title: "Hand and Upper Extremity Surgery Fellowship",
+                summary: "Hopkins states this upper extremity fellowship is ACGME-accredited and led by hand-trained faculty from both plastic and orthopaedic surgery.",
+                fit: "Useful if you later pursue an ACGME hand pathway with combined faculty exposure.",
+                details: [
+                    "ACGME-accredited",
+                    "Accepts one fellow per year",
+                    "Plastic and orthopaedic surgery faculty",
+                    "Considers candidates from accredited U.S. and Canadian programs"
+                ],
+                link: "https://www.hopkinsmedicine.org/plastic-reconstructive-surgery/education/upper-extremity-fellowship",
+                source: "Official Johns Hopkins page"
+            },
+            {
+                hospital: "NYU Langone Health",
+                location: "New York, New York",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "Hand fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Fellowship in Hand and Upper Extremity Surgery",
+                summary: "NYU Langone describes this as one of the largest academic and clinical hand surgery divisions in the nation, with fellows trained by more than 20 board-certified and fellowship-trained hand surgeons.",
+                fit: "Major New York hand option within a very large private academic system.",
+                details: [
+                    "One of the largest hand divisions in the nation per official page",
+                    "More than 20 hand surgeons",
+                    "Close collaboration with plastic surgeons"
+                ],
+                link: "https://med.nyu.edu/departments-institutes/plastic-surgery/education/fellowships/hand-surgery-fellowship",
+                source: "Official NYU Langone page"
+            },
+            {
+                hospital: "Memorial Sloan Kettering Cancer Center",
+                location: "New York, New York",
+                specialty: "research",
+                specialtyLabel: "Research",
+                track: "research",
+                trackLabel: "Dedicated research",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Posted deadline is in the past",
+                statusTone: "warn",
+                title: "Plastic and Reconstructive Surgery Clinical Research Fellowship",
+                summary: "MSK's clinical research fellowship is described as a full-time paid 1-2 year position, with July 2026 start and rolling applications through November 30, 2025 on the currently indexed page.",
+                fit: "Very practical bridge option for IMG applicants who need U.S. output, mentors and publications before clinical match cycles.",
+                details: [
+                    "1-2 year paid position",
+                    "One or two applicants accepted per cycle",
+                    "Eligibility includes medical students, PhD trainees, or current plastic or general surgery residents"
+                ],
+                link: "https://www.mskcc.org/hcp-education-training/fellowships/plastic-and-reconstructive-surgery-clinical-research-fellowship",
+                source: "Official MSK page"
+            },
+            {
+                hospital: "Yale School of Medicine",
+                location: "New Haven, Connecticut",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Program lineup confirmed",
+                statusTone: "green",
+                title: "Hand and Microsurgery Fellowship",
+                summary: "Yale's plastic surgery fellowship page lists a comprehensive one-year hand and microsurgery fellowship alongside its microsurgery and craniofacial tracks.",
+                fit: "Valuable if you want one institution with parallel hand, micro and craniofacial options to contact at the same time.",
+                details: [
+                    "Comprehensive one-year training program",
+                    "Officially grouped with Yale micro and craniofacial fellowships",
+                    "Useful multi-track target for direct outreach"
+                ],
+                link: "https://medicine.yale.edu/surgery/education/fellowships/plastic-surgery/hand",
+                source: "Official Yale page"
+            },
+            {
+                hospital: "Ohio State Wexner Medical Center",
+                location: "Columbus, Ohio",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Clinical fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Microsurgery Fellowship",
+                summary: "Ohio State states that its one-year microsurgery fellowship participates in the microsurgery match and rotates fellows through the Wexner Medical Center, James Cancer Hospital, Ohio State East Hospital and Nationwide Children's Hospital.",
+                fit: "Large Midwestern university system with oncologic, trauma, pediatric, lymphedema and orthoplastic breadth in one fellowship.",
+                details: [
+                    "One-year program participating in the Microsurgery Match",
+                    "Rotations across multiple Ohio State and partner hospitals",
+                    "Junior attendingship with independent clinic experience"
+                ],
+                link: "https://medicine.osu.edu/departments/plastic-reconstructive-surgery/education/microsurgery-fellowship",
+                source: "Official Ohio State page"
+            },
+            {
+                hospital: "Ohio State Wexner Medical Center",
+                location: "Columbus, Ohio",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "Hand fellowship",
+                visa: "friendly",
+                visaLabel: "IMG / ECFMG note present",
+                status: "Current 2026 deadline posted",
+                statusTone: "green",
+                title: "Hand Surgery Fellowship",
+                summary: "Ohio State states that its one-year hand fellowship is run by orthopaedics in collaboration with plastic surgery, participates in the NRMP, and currently lists an application deadline of November 15, 2026.",
+                fit: "Strong hand option if you want a large academic center with direct plastic surgery collaboration and explicit IMG eligibility language.",
+                details: [
+                    "One-year hand and upper extremity fellowship",
+                    "Application deadline listed as November 15, 2026",
+                    "ECFMG pathway described for international graduates"
+                ],
+                link: "https://medicine.osu.edu/departments/orthopaedics/education/hand-surgery-fellowship",
+                source: "Official Ohio State page"
+            },
+            {
+                hospital: "Ohio State Wexner Medical Center",
+                location: "Columbus, Ohio",
+                specialty: "facial-plastic",
+                specialtyLabel: "Facial plastic",
+                track: "non-acgme",
+                trackLabel: "Fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Facial Plastics and Reconstructive Surgery Fellowship",
+                summary: "Ohio State describes a one-year fellowship offering advanced comprehensive training across facial plastics with operating privileges at the Wexner Medical Center, ambulatory surgery centers and the Central Ohio Surgical Institute.",
+                fit: "Useful if you want a major public academic center rather than a purely private cosmetic fellowship site.",
+                details: [
+                    "One-year fellowship",
+                    "Operating privileges at multiple Ohio State and affiliated sites",
+                    "Comprehensive facial plastic and reconstructive scope"
+                ],
+                link: "https://medicine.osu.edu/departments/otolaryngology/education/fellowships/facial-plastics-and-reconstructive-surgery-fellowship",
+                source: "Official Ohio State page"
+            },
+            {
+                hospital: "Duke University Hospital",
+                location: "Durham, North Carolina",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "Hand fellowship",
+                visa: "friendly",
+                visaLabel: "IMG / ECFMG note present",
+                status: "Current 2026-2027 cycle posted",
+                statusTone: "green",
+                title: "Hand Surgery, Upper Extremity, and Microvascular Surgery Fellowship",
+                summary: "Duke posts a current 2026-2027 hand fellowship cycle, lists three ACGME fellows, and highlights microvascular emergency services, free-tissue transfer, brachial plexus and complex reconstructive training.",
+                fit: "Best current Duke option in this page's scope, and one of the strongest North Carolina entries for hand and microvascular reconstruction.",
+                details: [
+                    "Three ACGME fellows",
+                    "Application deadline December 15 with January 2026 interview dates posted",
+                    "Foreign medical graduates must hold a valid current ECFMG certificate"
+                ],
+                link: "https://surgery.duke.edu/divisions/hand-surgery/hand-surgery-upper-extremity-and-microvascular-surgery-fellowship",
+                source: "Official Duke page"
+            },
+            {
+                hospital: "Emory University",
+                location: "Atlanta, Georgia",
+                specialty: "hand",
+                specialtyLabel: "Hand",
+                track: "acgme",
+                trackLabel: "Hand fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Hand and Upper Extremity Fellowship",
+                summary: "Emory states that its one-year hand and upper extremity fellowship treats more than 15,000 patients and performs 5,000 surgeries annually across academic, trauma, private practice and children's hospital settings.",
+                fit: "Strong Southeast hand option with significant microsurgery, brachial plexus and trauma-reconstruction exposure.",
+                details: [
+                    "One-year fellowship from August 1 to July 31",
+                    "More than 15,000 patients and 5,000 surgeries annually",
+                    "Applicants may come from orthopaedic, plastic or general surgery residencies in the U.S. or Canada"
+                ],
+                link: "https://med.emory.edu/departments/orthopaedics/education/fellowship/hand-upperextremity/index.html",
+                source: "Official Emory page"
+            },
+            {
+                hospital: "Emory University",
+                location: "Atlanta, Georgia",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Head and neck micro fellowship",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current details posted",
+                statusTone: "green",
+                title: "Head and Neck Oncologic Surgery and Microvascular Reconstruction Fellowship",
+                summary: "Emory's otolaryngology department offers a one-year head and neck oncologic surgery and microvascular reconstruction fellowship accredited by the American Head and Neck Society's Advanced Training Council.",
+                fit: "Important adjacent microvascular option if you are open to oncologic head-and-neck reconstruction rather than plastics-only labeling.",
+                details: [
+                    "One-year fellowship",
+                    "Advanced Training Council accreditation through the American Head and Neck Society",
+                    "State-of-the-art head and neck surgical care focus"
+                ],
+                link: "https://med.emory.edu/departments/otolaryngology/education/fellowships/head-neck-oncologic-surgery-fellowship.html",
+                source: "Official Emory page"
+            },
+            {
+                hospital: "Corewell Health William Beaumont University Hospital",
+                location: "Royal Oak, Michigan",
+                specialty: "microsurgery",
+                specialtyLabel: "Microsurgery",
+                track: "non-acgme",
+                trackLabel: "Integrated micro / craniofacial",
+                visa: "verify",
+                visaLabel: "Verify visa path",
+                status: "Current structure posted",
+                statusTone: "green",
+                title: "Integrated Craniofacial, Skull Base, and Reconstructive Microsurgery Fellowship",
+                summary: "Corewell states that Royal Oak offers a one-year integrated fellowship combining reconstructive microsurgery and craniofacial surgery at a level I trauma center.",
+                fit: "Useful Michigan option if you want combined craniofacial and microsurgery training rather than a narrower single-focus year.",
+                details: [
+                    "One fellow per year",
+                    "Level I trauma center exposure",
+                    "Free-flap breast, head-and-neck, lower-extremity and Mohs reconstruction listed"
+                ],
+                link: "https://corewellhealth.org/graduate-medical-education/southeast-michigan/fellowships/royal-oak/surgery/integrated-craniofacial-skull-base-and-reconstructive-microsurgery",
+                source: "Official Corewell Health page"
+            }
+        ];
+
+        const grid = document.getElementById("programGrid");
+        const searchInput = document.getElementById("searchInput");
+        const specialtyFilter = document.getElementById("specialtyFilter");
+        const trackFilter = document.getElementById("trackFilter");
+        const visaFilter = document.getElementById("visaFilter");
+        const resultCount = document.getElementById("resultCount");
+
+        function pillTone(value) {
+            if (value === "Microsurgery") return "teal";
+            if (value === "Hand") return "navy";
+            if (value === "Craniofacial") return "rose";
+            if (value === "Facial plastic") return "gold";
+            if (value === "Burn") return "rose";
+            if (value === "Aesthetic") return "gold";
+            if (value === "Mohs / derm onc") return "navy";
+            if (value === "Lymphatic / supermicrosurgery") return "green";
+            if (value === "Orthoplastic / limb salvage") return "teal";
+            if (value === "Research") return "green";
+            return "navy";
+        }
+
+        function renderPrograms() {
+            grid.innerHTML = programs.map((program) => {
+                const detailMarkup = program.details
+                    .map((item) => `<div class="mini-item">${item}</div>`)
+                    .join("");
+
+                return `
+                    <article
+                        class="card program-card"
+                        data-specialty="${program.specialty}"
+                        data-track="${program.track}"
+                        data-visa="${program.visa}"
+                        data-search="${[
+                            program.hospital,
+                            program.location,
+                            program.specialtyLabel,
+                            program.trackLabel,
+                            program.title,
+                            program.summary,
+                            program.fit,
+                            program.details.join(" "),
+                            program.visaLabel
+                        ].join(" ").toLowerCase()}"
+                    >
+                        <div class="card-top">
+                            <div class="program-title">
+                                <h3>${program.hospital}</h3>
+                                <div class="muted">${program.location}</div>
+                            </div>
+                            <span class="pill ${pillTone(program.specialtyLabel)}">${program.specialtyLabel}</span>
+                        </div>
+
+                        <div class="program-meta">
+                            <span class="pill navy">${program.trackLabel}</span>
+                            <span class="pill ${program.visa === "none" ? "rose" : program.visa === "friendly" ? "green" : "gold"}">${program.visaLabel}</span>
+                            <span class="pill ${program.statusTone}">${program.status}</span>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size:1.02rem;">${program.title}</h3>
+                            <p>${program.summary}</p>
+                            <p class="muted"><strong>Why it matters:</strong> ${program.fit}</p>
+                        </div>
+
+                        <div class="mini-list">${detailMarkup}</div>
+
+                        <div class="program-links">
+                            <a href="${program.link}" target="_blank" rel="noreferrer">Open program page</a>
+                            <span class="muted">${program.source}</span>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            const specialty = specialtyFilter.value;
+            const track = trackFilter.value;
+            const visa = visaFilter.value;
+            let visible = 0;
+
+            document.querySelectorAll(".program-card").forEach((card) => {
+                const matchesQuery = !query || card.dataset.search.includes(query);
+                const matchesSpecialty = specialty === "all" || card.dataset.specialty === specialty;
+                const matchesTrack = track === "all" || card.dataset.track === track;
+                const matchesVisa = visa === "all" || card.dataset.visa === visa;
+                const show = matchesQuery && matchesSpecialty && matchesTrack && matchesVisa;
+                card.dataset.hidden = show ? "false" : "true";
+                if (show) visible += 1;
+            });
+
+            resultCount.textContent = `${visible} program${visible === 1 ? "" : "s"}`;
+        }
+
+        renderPrograms();
+
+        [searchInput, specialtyFilter, trackFilter, visaFilter].forEach((node) => {
+            node.addEventListener("input", applyFilters);
+            node.addEventListener("change", applyFilters);
+        });
+    </script>
+</body>
+</html>
